@@ -1,0 +1,79 @@
+receivers:
+  # 1. Internal telemetry from Next.js (traces, metrics, logs)
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+        cors:
+          allowed_origins:
+            - "http://*"
+            - "https://*"
+
+  # 2. Continuous external uptime & latency probe of the live site
+  httpcheck:
+    targets:
+      - endpoint: "${env:TARGET_SITE_URL}"
+        method: GET
+    collection_interval: 15s
+
+  # 3. Container CPU, memory usage, memory limit & OOM risk stats
+  docker_stats:
+    endpoint: unix:///var/run/docker.sock
+    collection_interval: 10s
+    timeout: 5s
+    api_version: "1.44"
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 512
+    spike_limit_mib: 128
+
+  batch:
+    timeout: 5s
+    send_batch_size: 1024
+
+  resource:
+    attributes:
+      - key: telemetry.pipeline
+        value: open-telemetry-scraper
+        action: upsert
+
+exporters:
+  # Exposes scraped metrics on :8889 for Prometheus to pull
+  prometheus:
+    endpoint: "0.0.0.0:8889"
+    resource_to_telemetry_conversion:
+      enabled: true
+
+  # Sends structured logs & security events to Loki via OTLP
+  otlphttp/loki:
+    endpoint: "http://loki:3100/otlp"
+
+  # Sends distributed traces (with code.filepath / stack traces) to Tempo
+  otlp/tempo:
+    endpoint: "tempo:4317"
+    tls:
+      insecure: true
+
+  debug:
+    verbosity: basic
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, resource, batch]
+      exporters: [otlp/tempo]
+
+    metrics:
+      receivers: [otlp, httpcheck, docker_stats]
+      processors: [memory_limiter, resource, batch]
+      exporters: [prometheus]
+
+    logs:
+      receivers: [otlp]
+      processors: [memory_limiter, resource, batch]
+      exporters: [otlphttp/loki]

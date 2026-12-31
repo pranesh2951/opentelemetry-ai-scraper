@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NovaMart | Tech Storefront</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand">
+      <div class="brand-mark">N</div>
+      <span>NovaMart</span>
+    </a>
+
+    <form id="searchForm" class="search-wrap">
+      <input id="searchInput" type="search" placeholder="Search laptops, audio, routers... (try SQLi probe too)">
+      <button type="submit" class="btn">Search</button>
+    </form>
+
+    <div class="nav-actions">
+      <button id="loginBtn" class="btn">Sign In</button>
+      <button id="cartBtn" class="btn primary">Cart (<span id="cartCount">0</span>)</button>
+      <button id="subspaceBtn" class="btn subspace-pill">
+        <span id="healthDot" class="dot"></span>
+        <span id="subspaceLabel">Live Monitor</span>
+      </button>
+      <a href="/monitor" class="btn small">Full Subspace ↗</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <small style="color:#93c5fd;font-weight:700;">NOVAMART CLOUD STOREFRONT · SINGLE LOCALHOST</small>
+        <h1>Next-Gen Hardware, Monitored in Real Time</h1>
+        <p>Browse, search, and check out normally—or open the Live Monitor Subspace to inject simulated failures and watch the AI diagnose and propose human-approved fixes.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="/monitor" class="btn primary">Open Real-Time Subspace</a>
+      </div>
+    </section>
+
+    <div id="storeBanner" class="banner" style="display:none;"></div>
+
+    <div id="categories" class="categories"></div>
+    <div id="productsGrid" class="grid"></div>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div id="cartDrawer" class="drawer-backdrop">
+    <div class="drawer">
+      <div class="panel-head">
+        <h2>Your Cart</h2>
+        <button id="closeCart" class="btn small">Close</button>
+      </div>
+      <div id="cartItems" style="flex:1;"></div>
+      <div style="border-top:1px solid var(--border);padding-top:14px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
+          <span>Total</span>
+          <strong id="cartTotal">$0</strong>
+        </div>
+        <button id="checkoutBtn" class="btn primary" style="width:100%;justify-content:center;">Complete Checkout</button>
+        <div id="checkoutMsg" style="margin-top:10px;font-size:13px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Embedded Live Monitor Subspace Drawer -->
+  <div id="subspaceDrawer" class="drawer-backdrop">
+    <div class="drawer" style="width:min(620px, 100vw);">
+      <div class="panel-head">
+        <div>
+          <small style="color:var(--muted);">REAL-TIME SUBSPACE</small>
+          <h2 style="margin:0;">Site Health & AI Alerts</h2>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <a href="/monitor" class="btn small primary">Expand Full View ↗</a>
+          <button id="closeSubspace" class="btn small">Close</button>
+        </div>
+      </div>
+      <div id="drawerMetrics" class="kpi-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:4px;"></div>
+      <div class="panel" style="margin-bottom:0;">
+        <div class="panel-head">
+          <h2>AI Problem Alerts (Human Approval)</h2>
+          <button id="drawerClearFaults" class="btn small">Clear Faults</button>
+        </div>
+        <div id="drawerIncidents"></div>
+      </div>
+      <div class="panel" style="margin-bottom:0;">
+        <div class="panel-head"><h2>Quick Fault Simulation</h2></div>
+        <div id="drawerFaults" class="fault-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

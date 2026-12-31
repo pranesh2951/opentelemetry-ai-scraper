@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NovaMart | Real-Time Observability & AI Approval Subspace</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">M</div>
+      <span>NovaMart Real-Time Subspace</span>
+    </div>
+    <div class="nav-actions">
+      <span class="btn small" id="otelBadge"><span class="dot"></span> OTel Checking…</span>
+      <button id="trafficToggle" class="btn small">Start Synthetic Traffic</button>
+      <a href="/" class="btn primary small">← Back to Storefront</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid">
+      <div class="kpi"><small>Site Status</small><b id="kpiStatus">HEALTHY</b></div>
+      <div class="kpi"><small>Total Requests</small><b id="kpiReqs">0</b></div>
+      <div class="kpi"><small>Error Rate</small><b id="kpiErr">0%</b></div>
+      <div class="kpi"><small>Avg Latency</small><b id="kpiLat">0 ms</b></div>
+      <div class="kpi"><small>Memory (RSS / Heap)</small><b id="kpiMem">0 / 0 MB</b></div>
+      <div class="kpi"><small>Open AI Alerts</small><b id="kpiIncidents">0</b></div>
+    </section>
+
+    <div class="two-col">
+      <div>
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <small style="color:var(--muted);">IMMEDIATE AI DIAGNOSIS & HUMAN-IN-THE-LOOP</small>
+              <h2>Problem Alerts, Reasons & Solutions</h2>
+            </div>
+          </div>
+          <div id="incidentsList">
+            <p style="color:var(--muted);font-size:13px;">No incidents detected yet. Inject a fault or trigger an error on the storefront.</p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Live Request & Telemetry Stream</h2>
+            <button id="clearFeed" class="btn small">Clear</button>
+          </div>
+          <div id="liveFeed" class="feed"></div>
+        </section>
+      </div>
+
+      <div>
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <small style="color:var(--muted);">CONTROLLED ERROR SIMULATION</small>
+              <h2>Inject Site Faults</h2>
+            </div>
+            <button id="clearAllFaults" class="btn small danger">Clear All</button>
+          </div>
+          <p style="color:var(--muted);font-size:13px;margin-top:0;">
+            Injecting a fault breaks the real NovaMart storefront route, emits OTLP traces/logs/metrics, and triggers immediate AI diagnosis.
+          </p>
+          <div id="faultGrid" class="fault-grid"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="/monitor.js"></script>
+</body>
+</html>
