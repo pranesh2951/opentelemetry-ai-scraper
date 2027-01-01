@@ -43,10 +43,12 @@ class OTelConfigTests(unittest.TestCase):
 
     def test_ai_config_has_no_hardcoded_api_key(self) -> None:
         with mock.patch.dict(os.environ, {}, clear=True):
-            spec = importlib.util.spec_from_file_location("otel_ai_config", ROOT / "AI" / "config.py")
-            assert spec and spec.loader
-            cfg = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(cfg)
+            import importlib
+            import AI
+            import AI.config as cfg
+
+            importlib.reload(cfg)
+            self.assertEqual(AI.__all__, ["TelemetryAnalyzer"])
             self.assertEqual(cfg.ADAPTION_API_KEY, "")
             self.assertTrue(cfg.PROMETHEUS_URL.startswith("http"))
             self.assertTrue(cfg.LOKI_URL.startswith("http"))
